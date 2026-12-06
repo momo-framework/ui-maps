@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { Button, Icon, Input, useField, usePart } from '@anidzen/momo-ui'
-import type { PassThrough } from '@anidzen/momo-ui'
+import { Button, Icon, Input, useField, usePart } from '@momo-framework/ui'
+import type { PassThrough } from '@momo-framework/ui'
 import { ref, watch } from 'vue'
 import { pointOf, pointText, roundPoint } from '../location.ts'
 import type { Point } from '../location.ts'

@@ -1,10 +1,33 @@
-# @anidzen/momo-maps
+<div align="center">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <h1>
+    @momo-framework/maps
+  </h1>
+</div>
 
-Карты Momo UI на MapLibre GL со своим файлом PMTiles: без ключей, лимитов и стороннего сервиса тайлов.
+<div align="center">
+
+  <a href="https://github.com/momo-framework/ui-maps/actions/workflows/ci.yml">
+    <img src="https://github.com/momo-framework/ui-maps/actions/workflows/ci.yml/badge.svg" alt="CI/CD"/>
+  </a>
+  <img src="https://img.shields.io/badge/Vue-3.5-42B883?style=flat-square&logo=vuedotjs&logoColor=white" alt="Vue 3.5"/>
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey?style=flat-square" alt="License"/>
+
+</div>
+
+<div align="center">
+  <b>Карты Momo UI на MapLibre GL со своим файлом PMTiles: без ключей, лимитов и стороннего сервиса тайлов.</b>
+</div>
+
+<div align="center">
+  <a href="README.md">🇬🇧 English</a> · 🇷🇺 Русский · <a href="README.hy.md">🇦🇲 Հայերեն</a>
+</div>
+
+---
 
 ```ts
 export default defineNuxtConfig({
-  modules: ['@anidzen/momo-nuxt', '@anidzen/momo-maps/nuxt'],
+  modules: ['@momo-framework/nuxt', '@momo-framework/maps/nuxt'],
   momoMaps: { tiles: '/api/maps/AM' },
 })
 ```
@@ -12,3 +35,10 @@ export default defineNuxtConfig({
 Шрифты (Noto Sans, OFL) и значки карты идут в пакете, приложение отдаёт их с `/_maps/`.
 
 `MMap` показывает точку, `MLocationInput` ставит её: щелчок или перетаскивание на карте, ссылка Google или Яндекс Карт, два числа руками.
+
+---
+
+<div align="center">
+  <sub>© 2024 - 2026 Anidzen Labs. Innovation through simplicity.</sub><br/>
+  <sub>Built by <a href="https://anidzen.com">anidzen.com</a> and <a href="https://vahe-sargsyan.com/">w33bvGL</a></sub>
+</div>

@@ -32,7 +32,7 @@ describe('the Nuxt module of the maps', () => {
     expect(kit.addComponent).toHaveBeenCalledWith({ name: 'MLocationInput', export: 'LocationInput', filePath: '/pkg/dist/index.js' })
     expect(nuxt.options.css).toEqual(['/engine.css', '/pkg/dist/styles.css'])
     expect(nuxt.options.runtimeConfig.public.momoMaps).toEqual({ worker: '/_maplibre/6.20.0/maplibre-gl-worker.mjs', tiles: 'from-env.pmtiles', zoom: 14 })
-    expect(nuxt.options.alias['@anidzen/momo-maps']).toBe('/pkg')
+    expect(nuxt.options.alias['@momo-framework/maps']).toBe('/pkg')
     expect(nuxt.options.nitro.publicAssets).toEqual([{ dir: '/pkg/assets', baseURL: '/_maps', maxAge: 31536000 }, { dir: '/maplibre/dist', baseURL: '/_maplibre/6.20.0', maxAge: 31536000 }])
     const plugin = kit.addPluginTemplate.mock.calls[0]![0] as { filename: string, getContents: () => string }
     expect(plugin.filename).toBe('momo-maps/plugin.mjs')
@@ -49,8 +49,8 @@ describe('the Nuxt module of the maps', () => {
 
   it('is a module of its own that needs momo-nuxt', () => {
     const definition = module as unknown as { meta: { name: string }, moduleDependencies: Record<string, unknown>, setup: (options: unknown, nuxt: unknown) => void }
-    expect(definition.meta.name).toBe('@anidzen/momo-maps')
-    expect(Object.keys(definition.moduleDependencies)).toEqual(['@anidzen/momo-nuxt'])
+    expect(definition.meta.name).toBe('@momo-framework/maps')
+    expect(Object.keys(definition.moduleDependencies)).toEqual(['@momo-framework/nuxt'])
     const nuxt = nuxtWith()
     definition.setup({}, nuxt)
     expect(nuxt.options.css[0]).toMatch(/maplibre-gl\.css$/)

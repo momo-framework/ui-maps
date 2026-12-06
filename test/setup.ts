@@ -1,4 +1,4 @@
-import { CONFIG, createConfig } from '@anidzen/momo-ui'
+import { CONFIG, createConfig } from '@momo-framework/ui'
 import { config, enableAutoUnmount } from '@vue/test-utils'
 import { afterEach, vi } from 'vitest'
 

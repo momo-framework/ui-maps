@@ -1,4 +1,4 @@
-import { useConfig } from '@anidzen/momo-ui'
+import { useConfig } from '@momo-framework/ui'
 
 const MESSAGES = {
   en: { failed: 'The map did not load', clear: 'Clear the point', none: 'No point on the map', pick: 'Click the map or paste a link' },

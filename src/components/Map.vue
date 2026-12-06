@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { EmptyState, Icon, Skeleton, usePart, useLocale } from '@anidzen/momo-ui'
-import type { PassThrough } from '@anidzen/momo-ui'
+import { EmptyState, Icon, Skeleton, usePart, useLocale } from '@momo-framework/ui'
+import type { PassThrough } from '@momo-framework/ui'
 import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { DEFAULTS, useMapsOptions } from '../config.ts'

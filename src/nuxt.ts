@@ -34,8 +34,8 @@ export function mapsSetup(dist: string, nuxt: NuxtLike, options: ModuleOptions, 
   const prefix = kit.prefix ?? 'M'
   const root = dirname(dist)
   const entry = join(dist, 'index.js')
-  nuxt.options.alias['@anidzen/momo-maps'] ??= root
-  nuxt.options.build.transpile.push('@anidzen/momo-maps', root)
+  nuxt.options.alias['@momo-framework/maps'] ??= root
+  nuxt.options.build.transpile.push('@momo-framework/maps', root)
   nuxt.options.css.push(engine.css)
   nuxt.options.nitro.publicAssets ??= []
   const engineBase = `/_maplibre/${engine.version}`
@@ -62,12 +62,12 @@ export function mapsSetup(dist: string, nuxt: NuxtLike, options: ModuleOptions, 
 
 const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   meta: {
-    name: '@anidzen/momo-maps',
+    name: '@momo-framework/maps',
     configKey: 'momoMaps',
     compatibility: { nuxt: '>=4.1.0' },
   },
   moduleDependencies: {
-    '@anidzen/momo-nuxt': {},
+    '@momo-framework/nuxt': {},
   },
   setup(options, nuxt) {
     const require = createRequire(import.meta.url)

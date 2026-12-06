@@ -1,5 +1,5 @@
 {
-  "name": "@anidzen/momo-maps",
+  "name": "@momo-framework/maps",
   "version": "0.2.1",
   "description": "Maps of Momo UI on MapLibre GL with PMTiles: show a point, pick a point; with a Nuxt module",
   "license": "AGPL-3.0-or-later",
@@ -7,7 +7,7 @@
   "homepage": "https://github.com/momo-framework/ui-maps",
   "repository": {
     "type": "git",
-    "url": "https://github.com/momo-framework/ui-maps.git"
+    "url": "git+https://github.com/momo-framework/ui-maps.git"
   },
   "type": "module",
   "sideEffects": [
@@ -49,11 +49,11 @@
     "pmtiles": "^4.5.0"
   },
   "peerDependencies": {
-    "@anidzen/momo-ui": "^0.15.42 || ^0.16.0",
+    "@momo-framework/ui": "^0.16.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@anidzen/momo-ui": "^0.15.42",
+    "@momo-framework/ui": "^0.16.5",
     "@nuxt/schema": "^4.7.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/node": "^22.20.5",
@@ -73,6 +73,6 @@
     "vue-tsc": "^3.3.14"
   },
   "publishConfig": {
-    "registry": "https://reg.anidzen.com/repository/npm/"
+    "access": "public"
   }
 }

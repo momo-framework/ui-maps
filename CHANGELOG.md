@@ -25,4 +25,4 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - `MMap`: a point on a MapLibre GL map drawn from a PMTiles file with the Protomaps basemap, light or dark by the theme, in the language of the app; MapLibre loads on the client.
 - `MLocationInput`: a point for a form from a click, a drag, a pasted link of Google Maps or Yandex Maps, or two numbers.
 - `pointOf`, `pointText`, `roundPoint`, `isPoint`.
-- `@anidzen/momo-maps/nuxt`: the Nuxt module; it needs `@anidzen/momo-nuxt`, registers the components, the styles of MapLibre and the kit, and passes `momoMaps` options through the public runtime config.
+- `@momo-framework/maps/nuxt`: the Nuxt module; it needs `@momo-framework/nuxt`, registers the components, the styles of MapLibre and the kit, and passes `momoMaps` options through the public runtime config.
