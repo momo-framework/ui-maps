@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-12-06
+
+### Changed
+
+- Works with `@momo-framework/ui` 0.17.
+- `SECURITY.md`: how to report a vulnerability privately on GitHub.
+
 ## [0.2.1] - 2026-12-04
 
 ### Fixed

@@ -1,6 +1,6 @@
 {
   "name": "@momo-framework/maps",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Maps of Momo UI on MapLibre GL with PMTiles: show a point, pick a point; with a Nuxt module",
   "license": "AGPL-3.0-or-later",
   "author": "Vahe Sargsyan <w33bvGL>",
@@ -49,11 +49,11 @@
     "pmtiles": "^4.5.0"
   },
   "peerDependencies": {
-    "@momo-framework/ui": "^0.16.0",
+    "@momo-framework/ui": "^0.16.0 || ^0.17.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {
-    "@momo-framework/ui": "^0.16.5",
+    "@momo-framework/ui": "^0.17.0",
     "@nuxt/schema": "^4.7.1",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^26.6.11",

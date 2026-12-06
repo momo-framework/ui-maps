@@ -22,8 +22,8 @@ importers:
         version: 4.5.0
     devDependencies:
       '@momo-framework/ui':
-        specifier: ^0.16.5
-        version: 0.16.5(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(magic-string@1.4.5)(rolldown@1.3.4))(vue@3.5.47(typescript@6.0.3))
+        specifier: ^0.17.0
+        version: 0.17.0(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(magic-string@1.4.5)(rolldown@1.3.4))(vue@3.5.47(typescript@6.0.3))
       '@nuxt/schema':
         specifier: ^4.7.1
         version: 4.7.1
@@ -212,12 +212,12 @@ packages:
     peerDependencies:
       vue: ^3.5.0
 
-  '@momo-framework/themes@0.3.3':
-    resolution: {integrity: sha512-4qXSgiL3zHWQ14c1A1/fZhUMNFYvsmbO+Okdjtk/M655n/QxYRmcGR3dFOiR9wPsxL6ggaiNbDpGS79/9xFulw==}
+  '@momo-framework/themes@0.4.0':
+    resolution: {integrity: sha512-6N0cOxVFz87UgydzZFgp4eCeCbr2iSF5fc3hRu8yR+Y5BRfk86kzbNlirNPNbHn4570JABu/eLDjktiMhRLLTg==}
     engines: {node: '>=22'}
 
-  '@momo-framework/ui@0.16.5':
-    resolution: {integrity: sha512-Dg2N4zecxdkLx+kfUjAEFrz1Dl9gxjCswovie5TgEWMXlQcxChsDYictcXqoSboSvDaGdPkNt9VGhsoRrcfSrw==}
+  '@momo-framework/ui@0.17.0':
+    resolution: {integrity: sha512-xH1KE1Td24DGTyf4HuZinxqUO47R4C/G01NS4n8jNbrx9BQdJc6RbRbC/YujWCLBXJjcHPIkUcLbl3puaAAS3w==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -1579,12 +1579,12 @@ snapshots:
       - '@nuxt/kit'
       - react
 
-  '@momo-framework/themes@0.3.3': {}
+  '@momo-framework/themes@0.4.0': {}
 
-  '@momo-framework/ui@0.16.5(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(magic-string@1.4.5)(rolldown@1.3.4))(vue@3.5.47(typescript@6.0.3))':
+  '@momo-framework/ui@0.17.0(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(magic-string@1.4.5)(rolldown@1.3.4))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@momo-framework/motion': 0.2.0(@nuxt/kit@4.7.1(@nuxt/schema@4.7.1)(confbox@0.3.2)(magic-string@1.4.5)(rolldown@1.3.4))(vue@3.5.47(typescript@6.0.3))
-      '@momo-framework/themes': 0.3.3
+      '@momo-framework/themes': 0.4.0
       uqr: 0.1.3
       vue: 3.5.47(typescript@6.0.3)
     transitivePeerDependencies:
