@@ -1,0 +1,78 @@
+{
+  "name": "@anidzen/momo-maps",
+  "version": "0.2.1",
+  "description": "Maps of Momo UI on MapLibre GL with PMTiles: show a point, pick a point; with a Nuxt module",
+  "license": "AGPL-3.0-or-later",
+  "author": "Vahe Sargsyan <w33bvGL>",
+  "homepage": "https://github.com/momo-framework/ui-maps",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/momo-framework/ui-maps.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "packageManager": "pnpm@11.17.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./nuxt": {
+      "types": "./dist/nuxt.d.ts",
+      "import": "./dist/nuxt.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "scripts": {
+    "build": "rm -rf dist && vite build && vue-tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
+    "lint": "eslint .",
+    "typecheck": "vue-tsc --noEmit",
+    "test": "vitest run --coverage",
+    "prepack": "pnpm run build"
+  },
+  "dependencies": {
+    "@nuxt/kit": "^4.7.1",
+    "@protomaps/basemaps": "^5.7.2",
+    "maplibre-gl": "^6.20.0",
+    "pmtiles": "^4.5.0"
+  },
+  "peerDependencies": {
+    "@anidzen/momo-ui": "^0.15.42 || ^0.16.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@anidzen/momo-ui": "^0.15.42",
+    "@nuxt/schema": "^4.7.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
+    "@types/node": "^22.20.5",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "@vitest/coverage-v8": "5.1.0",
+    "@vue/test-utils": "^2.5.1",
+    "eslint": "^10.14.0",
+    "eslint-plugin-vue": "^10.12.0",
+    "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^8.3.5",
+    "vitest": "^5.1.0",
+    "vue": "^3.5.44",
+    "vue-eslint-parser": "^10.4.2",
+    "vue-tsc": "^3.3.14"
+  },
+  "publishConfig": {
+    "registry": "https://reg.anidzen.com/repository/npm/"
+  }
+}

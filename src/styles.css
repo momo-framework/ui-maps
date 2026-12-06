@@ -1,0 +1,9 @@
+@layer momo.components {
+  .m-map { position: relative; overflow: hidden; inline-size: 100%; border: var(--m-border-width) solid var(--m-border-subtle); border-radius: var(--m-radius-md); background: var(--m-surface-sunken, var(--m-surface-active)); }
+  .m-map > [data-part='canvas'] { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
+  .m-map > [data-part='state'] { position: absolute; inset: 0; display: grid; place-items: center; }
+  .m-map > [data-part='state'] > .m-skeleton { inline-size: 100%; }
+  .m-location-input { display: flex; flex-direction: column; gap: var(--m-space-sm); min-width: 0; }
+  .m-location-input > [data-part='row'] { display: flex; gap: var(--m-space-xs); align-items: center; }
+  .m-location-input > [data-part='row'] > :first-child { flex: 1; min-width: 0; }
+}

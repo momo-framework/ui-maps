@@ -1,0 +1,28 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [0.2.1] - 2026-12-04
+
+### Fixed
+
+- The map draws in a Nuxt app: the module serves the worker of MapLibre at `/_maplibre/<version>/` and the engine points `setWorkerUrl` to it (`worker` option), since a bundled MapLibre cannot find its worker next to itself. The canvas keeps the height of the map although the unlayered `maplibre-gl.css` makes it `position: relative`.
+
+## [0.2.0] - 2026-12-04
+
+### Changed
+
+- The fonts (Noto Sans Regular, Medium and Italic, OFL) and the light and dark icons of the Protomaps basemap come with the package: the Nuxt module serves them at `/_maps/`, so a map needs no outside host. A path such as `/api/maps/AM` for `tiles`, `glyphs` or `sprite` is read from the origin of the page.
+
+## [0.1.0] - 2026-12-04
+
+### Added
+
+- `MMap`: a point on a MapLibre GL map drawn from a PMTiles file with the Protomaps basemap, light or dark by the theme, in the language of the app; MapLibre loads on the client.
+- `MLocationInput`: a point for a form from a click, a drag, a pasted link of Google Maps or Yandex Maps, or two numbers.
+- `pointOf`, `pointText`, `roundPoint`, `isPoint`.
+- `@anidzen/momo-maps/nuxt`: the Nuxt module; it needs `@anidzen/momo-nuxt`, registers the components, the styles of MapLibre and the kit, and passes `momoMaps` options through the public runtime config.
