@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/maps
   </h1>
@@ -39,6 +39,16 @@ export default defineNuxtConfig({
 ## Storybook
 
 Каждый компонент со всеми вариантами есть в [Storybook](https://momo-framework.github.io/ui-maps/). [Storybook кита](https://momo-framework.github.io/ui/) тоже показывает его в боковой панели.
+
+## Скилл для ИИ-агентов
+
+Пакет поставляет скилл `momo-maps` в `dist/skills/momo-maps`. Установщик кита копирует его в `.claude/skills` вместе со скиллом кита:
+
+```bash
+pnpm exec momo-ui-skills
+```
+
+Заметки `Map` и `LocationInput` лежат рядом с ними в `src/components`, сборка добавляет API из кода. Правила в [SKILLS-STYLE.md](https://gitlab.com/anidzen/design-assets/-/raw/main/SKILLS-STYLE.md).
 
 ## Разработка
 

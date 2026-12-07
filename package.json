@@ -1,6 +1,6 @@
 {
   "name": "@momo-framework/maps",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Maps of Momo UI on MapLibre GL with PMTiles: show a point, pick a point; with a Nuxt module",
   "license": "AGPL-3.0-or-later",
   "author": "Vahe Sargsyan <w33bvGL>",
@@ -39,7 +39,7 @@
     "assets"
   ],
   "scripts": {
-    "build": "rm -rf dist && vite build && vue-tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
+    "build": "rm -rf dist && vite build && vue-tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css && momo-ui-skills build",
     "lint": "eslint .",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run --coverage --project unit --project storybook",
@@ -54,14 +54,14 @@
     "pmtiles": "^4.5.0"
   },
   "peerDependencies": {
-    "@momo-framework/ui": "^0.16.0 || ^0.17.0 || ^0.18.0",
+    "@momo-framework/ui": "^0.16.0 || ^0.17.0 || ^0.18.0 || ^0.19.0",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@fontsource/roboto": "^5.3.0",
     "@iconify-json/lucide": "^1.2.164",
     "@momo-framework/themes": "^0.4.0",
-    "@momo-framework/ui": "^0.18.0",
+    "@momo-framework/ui": "^0.19.0",
     "@nuxt/schema": "^4.7.1",
     "@storybook/addon-a11y": "^11.0.2",
     "@storybook/addon-docs": "^11.0.2",

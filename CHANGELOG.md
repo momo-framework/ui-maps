@@ -6,6 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
+### Added
+
+- The skill `momo-maps` for AI agents in `dist/skills/momo-maps`, installed by `momo-ui-skills` of the kit. The note of each component sits next to it in `src/components/<Name>.md`, the build adds the API from the code.
+
+### Changed
+
+- Storybook opens on neutral greys and a black primary colour, shows the drawn logo of Momo, and the Language switch translates Storybook itself into Russian.
+- Works with `@momo-framework/ui` 0.19.
+
 ## [0.2.3] - 2026-12-07
 
 ### Added

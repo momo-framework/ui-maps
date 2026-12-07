@@ -13,13 +13,14 @@ import plugin from '../src/index.ts'
 import '../src/styles.css'
 import '../stories/stories.css'
 import './docs.css'
-import { storedScheme } from './brand.ts'
+import { NEUTRAL, storedScheme } from './brand.ts'
+import { storedLanguage } from './language.ts'
 import { MomoDocsContainer, MomoDocsPage } from './docs.ts'
 import { pluginOptions } from './options.ts'
 
 registerIconCollection('lucide', lucide)
 
-applyPreset(createTheme(presets.material, {}))
+applyPreset(createTheme(presets.material, NEUTRAL))
 
 const configs = new Set<MomoUIConfig>()
 
@@ -41,13 +42,13 @@ const quietControls: ArgTypesEnhancer<VueRenderer> = context => Object.fromEntri
 const preview: Preview = {
   globalTypes: {
     preset: { description: 'Preset: the design language', toolbar: { title: 'Preset', icon: 'paintbrush', items: Object.keys(presets).map(n => item(n)), dynamicTitle: true } },
-    primary: { description: 'Primary colour', toolbar: { title: 'Primary', icon: 'circle', items: [item('default'), ...Object.keys(colors).map(n => item(n))], dynamicTitle: true } },
+    primary: { description: 'Primary colour', toolbar: { title: 'Primary', icon: 'circle', items: [item('default'), item('noir'), ...Object.keys(colors).map(n => item(n))], dynamicTitle: true } },
     surface: { description: 'Greys of surfaces and text', toolbar: { title: 'Surface', icon: 'contrast', items: [item('default'), ...Object.keys(surfaces).map(n => item(n))], dynamicTitle: true } },
     scheme: { description: 'Colour scheme', toolbar: { title: 'Scheme', icon: 'mirror', items: [item('light'), item('dark')], dynamicTitle: true } },
     dir: { description: 'Direction of the text', toolbar: { title: 'Direction', icon: 'transfer', items: [item('ltr', 'LTR'), item('rtl', 'RTL')], dynamicTitle: true } },
     locale: { description: 'Words the components say', toolbar: { title: 'Language', icon: 'globe', items: [item('en', 'English'), item('ru', 'Русский'), item('hy', 'Հայերեն')], dynamicTitle: true } },
   },
-  initialGlobals: { preset: 'material', primary: 'default', surface: 'default', scheme: storedScheme(), dir: 'ltr', locale: 'en' },
+  initialGlobals: { preset: 'material', primary: NEUTRAL.primary, surface: NEUTRAL.surface, scheme: storedScheme(), dir: 'ltr', locale: storedLanguage() },
   argTypesEnhancers: [quietControls],
   decorators: [
     (story, context) => {
