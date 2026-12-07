@@ -36,6 +36,23 @@ export default defineNuxtConfig({
 
 `MMap` показывает точку, `MLocationInput` ставит её: щелчок или перетаскивание на карте, ссылка Google или Яндекс Карт, два числа руками.
 
+## Storybook
+
+Каждый компонент со всеми вариантами есть в [Storybook](https://momo-framework.github.io/ui-maps/). [Storybook кита](https://momo-framework.github.io/ui/) тоже показывает его в боковой панели.
+
+## Разработка
+
+```bash
+pnpm install
+pnpm exec playwright install chromium
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm storybook
+```
+
+`pnpm test` запускает unit-тесты и каждую историю в Chromium с проверкой доступности и падает, если покрытие ниже 100%.
+
 ---
 
 <div align="center">

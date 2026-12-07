@@ -27,6 +27,23 @@
 
 `MMap`-ը ցույց է տալիս կետը, `MLocationInput`-ը նշում է այն։ Տառատեսակներն (Noto Sans, OFL) ու պատկերակները փաթեթի մեջ են, հավելվածը տալիս է դրանք `/_maps/`-ից։
 
+## Storybook
+
+Յուրաքանչյուր կոմպոնենտ իր բոլոր տարբերակներով [Storybook](https://momo-framework.github.io/ui-maps/)-ում է։ [Կիտի Storybook](https://momo-framework.github.io/ui/)-ը նույնպես ցույց է տալիս այն կողային վահանակում։
+
+## Մշակում
+
+```bash
+pnpm install
+pnpm exec playwright install chromium
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm storybook
+```
+
+`pnpm test`-ը գործարկում է unit թեստերը և յուրաքանչյուր պատմություն Chromium-ում՝ մատչելիության ստուգմամբ, և ձախողվում է 100%-ից ցածր ծածկույթի դեպքում։
+
 ---
 
 <div align="center">

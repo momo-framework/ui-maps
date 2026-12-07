@@ -75,6 +75,9 @@ onMounted(async () => {
       zoom: props.point ? props.zoom : options.zoom ?? DEFAULTS.zoom,
       attributionControl: { compact: true },
     })
+    const surface = view.getCanvas()
+    surface.setAttribute('role', 'application')
+    surface.setAttribute('aria-label', props.label)
     if (props.pickable) {
       view.on('click', event => picked(event.lngLat.lng, event.lngLat.lat))
     }

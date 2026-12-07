@@ -10,8 +10,15 @@ export class FakeMap {
   handlers: Record<string, Handler> = {}
   centers: [number, number][] = []
   removed = false
+  canvas = document.createElement('canvas')
   constructor(public options: Record<string, unknown>) {
     made.push(this)
+    this.canvas.setAttribute('role', 'region')
+    this.canvas.setAttribute('aria-label', 'Map')
+  }
+
+  getCanvas() {
+    return this.canvas
   }
 
   on(name: string, handler: Handler) {

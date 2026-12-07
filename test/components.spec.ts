@@ -23,6 +23,8 @@ describe('Map', () => {
     await flushPromises()
     expect(wrapper.find('.m-skeleton').exists()).toBe(false)
     expect(wrapper.attributes('aria-label')).toBe('Clinic')
+    expect(made[0]!.canvas.getAttribute('role')).toBe('application')
+    expect(made[0]!.canvas.getAttribute('aria-label')).toBe('Clinic')
     expect(made[0]!.options).toMatchObject({ center: [44.5136, 40.181818], zoom: 16, style: { dark: true, lang: 'hy', options: { tiles: 'am.pmtiles' } } })
     expect(markers[0]!.at).toEqual([44.5136, 40.181818])
     expect(markers[0]!.options).toEqual({ draggable: false })

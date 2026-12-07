@@ -6,6 +6,20 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-07
+
+### Added
+
+- Storybook with every component and its variants at https://momo-framework.github.io/ui-maps/, also shown in the Storybook of the kit. `pnpm test` runs each story in Chromium with an accessibility check.
+
+### Changed
+
+- Works with `@momo-framework/ui` 0.18.
+
+### Fixed
+
+- Two maps on one page made two landmarks with the same name `Map`: MapLibre gives its canvas `role="region"`. The canvas is `role="application"` with the `label` of the map now, the region around it keeps the name.
+
 ## [0.2.2] - 2026-12-06
 
 ### Changed
