@@ -1,6 +1,6 @@
 {
   "name": "@momo-framework/maps",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Maps of Momo UI on MapLibre GL with PMTiles: show a point, pick a point; with a Nuxt module",
   "license": "AGPL-3.0-or-later",
   "author": "Vahe Sargsyan <w33bvGL>",
