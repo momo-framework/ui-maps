@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/mark/momo-mark-480.png" height="144px" alt="Momo">
+  <img src="https://raw.githubusercontent.com/momo-framework/design-assets/main/png/logo/momo-logo-256.png" height="144px" alt="Momo">
   <h1>
     @momo-framework/maps
   </h1>
@@ -30,6 +30,16 @@
 ## Storybook
 
 Յուրաքանչյուր կոմպոնենտ իր բոլոր տարբերակներով [Storybook](https://momo-framework.github.io/ui-maps/)-ում է։ [Կիտի Storybook](https://momo-framework.github.io/ui/)-ը նույնպես ցույց է տալիս այն կողային վահանակում։
+
+## Սքիլ ԱԲ գործակալների համար
+
+Փաթեթում կա `momo-maps` սքիլը `dist/skills/momo-maps`-ում։ Կիտի տեղադրիչը այն պատճենում է `.claude/skills` կիտի սքիլի հետ միասին՝
+
+```bash
+pnpm exec momo-ui-skills
+```
+
+`Map`-ի և `LocationInput`-ի նշումները նրանց կողքին են՝ `src/components`-ում, build-ը կոդից ավելացնում է API-ն։ Կանոնները [SKILLS-STYLE.md](https://gitlab.com/anidzen/design-assets/-/raw/main/SKILLS-STYLE.md)-ում են։
 
 ## Մշակում
 
