@@ -6,10 +6,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-## [0.3.1] - 2026-12-07
+## [0.3.1] - 2026-12-08
 
 ### Changed
 
+- Works with `@momo-framework/ui` 0.20: the peer range takes `^0.20.0` too.
 - The logo in the READMEs is the mark of Momo again, `png/mark/momo-mark-480.png` from `momo-framework/design-assets`.
 
 ### Fixed
