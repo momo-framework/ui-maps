@@ -13,14 +13,14 @@ import plugin from '../src/index.ts'
 import '../src/styles.css'
 import '../stories/stories.css'
 import './docs.css'
-import { NEUTRAL, storedScheme } from './brand.ts'
+import { storedScheme } from './brand.ts'
 import { storedLanguage } from './language.ts'
 import { MomoDocsContainer, MomoDocsPage } from './docs.ts'
 import { pluginOptions } from './options.ts'
 
 registerIconCollection('lucide', lucide)
 
-applyPreset(createTheme(presets.material, NEUTRAL))
+applyPreset(createTheme(presets.material, {}))
 
 const configs = new Set<MomoUIConfig>()
 
@@ -48,7 +48,7 @@ const preview: Preview = {
     dir: { description: 'Direction of the text', toolbar: { title: 'Direction', icon: 'transfer', items: [item('ltr', 'LTR'), item('rtl', 'RTL')], dynamicTitle: true } },
     locale: { description: 'Words the components say', toolbar: { title: 'Language', icon: 'globe', items: [item('en', 'English'), item('ru', 'Русский'), item('hy', 'Հայերեն')], dynamicTitle: true } },
   },
-  initialGlobals: { preset: 'material', primary: NEUTRAL.primary, surface: NEUTRAL.surface, scheme: storedScheme(), dir: 'ltr', locale: storedLanguage() },
+  initialGlobals: { preset: 'material', primary: 'default', surface: 'default', scheme: storedScheme(), dir: 'ltr', locale: storedLanguage() },
   argTypesEnhancers: [quietControls],
   decorators: [
     (story, context) => {
