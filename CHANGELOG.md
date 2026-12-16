@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-16
+
+### Fixed
+
+- `Map` says "The map did not load" when its tiles do not load (no `maps:install` yet, a 404 on the tiles), instead of an empty grey canvas and a MapLibre error in the console. A tile lost later keeps the map; any other MapLibre error still reaches the console.
+- The icon of the failed map ships with the package (`src/icons.ts`, like charts and media) instead of `lucide:map-pin-off`, which no app had registered; `LocationInput` clears with the `x` of the kit.
+
 ## [0.3.1] - 2026-12-08
 
 ### Changed

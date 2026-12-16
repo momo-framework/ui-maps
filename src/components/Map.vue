@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { EmptyState, Icon, Skeleton, usePart, useLocale } from '@momo-framework/ui'
 import type { PassThrough } from '@momo-framework/ui'
-import type { Map as MapLibreMap, Marker } from 'maplibre-gl'
+import type { ErrorEvent, Map as MapLibreMap, Marker } from 'maplibre-gl'
 import { onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { DEFAULTS, useMapsOptions } from '../config.ts'
 import { loadEngine } from '../engine.ts'
+import { MAP_ICON } from '../icons.ts'
 import type { Engine } from '../engine.ts'
 import type { Point } from '../location.ts'
 import { languageOf, useMapText } from '../messages.ts'
@@ -34,6 +35,16 @@ let marker: Marker | undefined
 let gone = false
 
 const lngLat = (point: Point): [number, number] => [point.longitude, point.latitude]
+
+function failedSource(event: ErrorEvent & { sourceId?: string, tile?: unknown }) {
+  if (event.sourceId && !event.tile) {
+    state.value = 'failed'
+    return
+  }
+  if (!event.tile) {
+    console.error(event.error)
+  }
+}
 
 function picked(longitude: number, latitude: number) {
   emit('pick', { latitude, longitude })
@@ -78,6 +89,7 @@ onMounted(async () => {
     const surface = view.getCanvas()
     surface.setAttribute('role', 'application')
     surface.setAttribute('aria-label', props.label)
+    view.on('error', failedSource)
     if (props.pickable) {
       view.on('click', event => picked(event.lngLat.lng, event.lngLat.lat))
     }
@@ -105,7 +117,7 @@ onBeforeUnmount(() => {
       <Skeleton v-if="state === 'loading'" :height="height" />
       <EmptyState v-else :title="t('failed')">
         <template #icon>
-          <Icon name="lucide:map-pin-off" />
+          <Icon :name="MAP_ICON.failed" />
         </template>
       </EmptyState>
     </div>

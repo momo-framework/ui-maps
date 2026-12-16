@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Button, Icon, Input, useField, usePart } from '@momo-framework/ui'
+import { Button, ICON, Icon, Input, useField, usePart } from '@momo-framework/ui'
 import type { PassThrough } from '@momo-framework/ui'
 import { ref, watch } from 'vue'
 import { pointOf, pointText, roundPoint } from '../location.ts'
@@ -79,7 +79,7 @@ function clear() {
         :aria-label="t('clear')"
         @click="clear"
       >
-        <Icon name="lucide:x" />
+        <Icon :name="ICON.x" />
       </Button>
     </div>
     <MapView v-bind="part('map')" :point="model" :label="label" :height="height" :pickable="!field.disabled.value" @pick="pick" />

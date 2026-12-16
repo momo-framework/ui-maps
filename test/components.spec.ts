@@ -50,7 +50,30 @@ describe('Map', () => {
     const failed = mount(Map, { props: { label: 'x' } })
     await flushPromises()
     expect(failed.text()).toContain('The map did not load')
+    expect(failed.find('svg path[d^="m2 2"]').exists()).toBe(true)
     empty.unmount()
+  })
+
+  it('says the map failed when its tiles do not load, keeps it for a lost tile and shows any other fault', async () => {
+    const wrapper = mount(Map, { props: { label: 'x' } })
+    await flushPromises()
+    const fault = made[0]!.handlers.error!
+    const error = vi.spyOn(console, 'error').mockImplementation(() => undefined)
+
+    fault({ error: new Error('Bad response code: 404'), sourceId: 'protomaps', tile: {} })
+    await flushPromises()
+    expect(wrapper.text()).not.toContain('The map did not load')
+    expect(error).not.toHaveBeenCalled()
+
+    const style = new Error('bad style')
+    fault({ error: style })
+    expect(error).toHaveBeenCalledWith(style)
+
+    fault({ error: new Error('Bad response code: 404'), sourceId: 'protomaps' })
+    await flushPromises()
+    expect(wrapper.text()).toContain('The map did not load')
+    error.mockRestore()
+    wrapper.unmount()
   })
 
   it('waits for the engine before it places a point and falls back to English for a language it does not know', async () => {

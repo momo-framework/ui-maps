@@ -1,6 +1,6 @@
 import { vi } from 'vitest'
 
-type Handler = (event: { lngLat: { lng: number, lat: number } }) => void
+type Handler = (event: Record<string, unknown>) => void
 
 export const made: FakeMap[] = []
 export const markers: FakeMarker[] = []
