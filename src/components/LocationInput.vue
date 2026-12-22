@@ -36,7 +36,7 @@ const shownInvalid = computed(() => field.invalid.value || (touched.value && wro
 useDraft(() => (wrong.value ? t('wrong') : null), () => {
   touched.value = false
   text.value = pointText(model.value)
-}, valid => emit('validity', valid))
+}, valid => emit('validity', valid), undefined, () => !touched.value)
 
 watch(model, (point) => {
   if (pointText(point) !== pointText(pointOf(text.value))) {

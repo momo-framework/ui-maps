@@ -77,11 +77,13 @@ export class FakeMarker {
   }
 }
 
+export const forget = vi.fn()
+
 export const loadEngine = vi.fn(async () => {
   if (control.fail) {
     throw new Error('no WebGL')
   }
-  return { Map: FakeMap, Marker: FakeMarker, style: (options: object, dark: boolean, lang: string) => ({ options, dark, lang }) }
+  return { Map: FakeMap, Marker: FakeMarker, forget, style: (options: object, dark: boolean, lang: string) => ({ options, dark, lang }) }
 })
 
 export function reset() {

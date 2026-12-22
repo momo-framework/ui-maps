@@ -26,6 +26,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- "Try again" asks the server of tiles again. The first answer was kept, so a map that failed once stayed failed until the page was loaded anew.
+- With `@momo-framework/ui` 0.22 two coordinates that are still being typed are not red: the reason appears when the focus leaves the field or the form is sent.
 - Without `tiles` the map says so and does not load MapLibre. It used to ask for `pmtiles://` with no address.
 - `pickable` can change on a drawn map: the marker and the click follow it.
 - A `LocationInput` disabled by its `Field` or `Form` can no longer be cleared.

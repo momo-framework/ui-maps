@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { expect, userEvent, within } from 'storybook/test'
 import { LocationInput, pointOf, pointText } from '../src/index.ts'
 import { docs, kit, note } from './kit.ts'
 
@@ -70,4 +71,35 @@ export const Links: Story = {
     }),
     template: '<DescriptionList :items="rows" :columns="1" />',
   }),
+}
+
+export const Typed: Story = {
+  parameters: note('Two numbers by hand become a point. A half of a pair turns red when the focus leaves the field and keeps the last point in `v-model`. A disabled field keeps its point.'),
+  render: () => ({
+    components: kit,
+    data: () => ({ point: null as { latitude: number, longitude: number } | null, off: false }),
+    template: `
+      <div class="sb-form" style="max-width: 32rem">
+        <Switch v-model="off">The branch is closed</Switch>
+        <Field label="Location" :disabled="off"><LocationInput v-model="point" label="Location of the branch" height="12rem" /></Field>
+        <span class="sb-code">{{ point ? point.latitude + ', ' + point.longitude : 'null' }}</span>
+      </div>`,
+  }),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const field = canvas.getByRole('textbox', { name: 'Location' })
+    const model = canvasElement.querySelector('.sb-code') as HTMLElement
+    await userEvent.type(field, '40.785')
+    await expect(field).not.toHaveAttribute('aria-invalid', 'true')
+    await userEvent.tab()
+    await expect(field).toHaveAttribute('aria-invalid', 'true')
+    await expect(model).toHaveTextContent('null')
+    await userEvent.type(field, ', 43.841')
+    await expect(field).not.toHaveAttribute('aria-invalid', 'true')
+    await expect(model).toHaveTextContent('40.785, 43.841')
+    await userEvent.click(canvas.getByRole('switch', { name: 'The branch is closed' }))
+    await expect(field).toBeDisabled()
+    await expect(canvas.getByRole('button', { name: 'Clear the point' })).toBeDisabled()
+    await expect(model).toHaveTextContent('40.785, 43.841')
+  },
 }

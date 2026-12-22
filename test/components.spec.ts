@@ -252,6 +252,7 @@ describe('LocationInput', () => {
       await flushPromises()
     }
     await input.setValue('95, 200')
+    expect(input.attributes('aria-invalid')).toBeUndefined()
     await input.trigger('blur')
     expect(input.attributes('aria-invalid')).toBe('true')
     await submit()

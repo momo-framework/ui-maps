@@ -6,6 +6,7 @@ export interface Engine {
   useWorker: (url: string) => void
   Map: new (options: MapOptions) => MapLibreMap
   Marker: new (options?: MarkerOptions) => Marker
+  forget: (tiles: string) => void
   style: (options: MapsOptions & { tiles: string }, dark: boolean, lang: string) => StyleSpecification
 }
 
@@ -24,6 +25,7 @@ async function load(): Promise<Engine> {
     useWorker: url => maplibre.setWorkerUrl(url),
     Map: maplibre.Map,
     Marker: maplibre.Marker,
+    forget: tiles => void protocol.tiles.delete(absolute(tiles)),
     style: (options, dark, lang) => ({
       version: 8,
       glyphs: absolute(options.glyphs ?? DEFAULTS.glyphs),

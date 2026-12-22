@@ -2,12 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const fails = vi.hoisted(() => ({ next: false }))
 const addProtocol = vi.hoisted(() => vi.fn())
+const held = vi.hoisted(() => new Map<string, unknown>())
 const setWorkerUrl = vi.hoisted(() => vi.fn())
 
 vi.mock('maplibre-gl', () => ({ addProtocol, setWorkerUrl, Map: 'Map', Marker: 'Marker' }))
 vi.mock('pmtiles', () => ({
   Protocol: class {
     tile = 'tile'
+    tiles = held
     constructor() {
       if (fails.next) {
         fails.next = false
@@ -43,6 +45,14 @@ describe('engine', () => {
     expect(dark.glyphs).toBe('https://cdn.test/fonts/{fontstack}/{range}.pbf')
     expect(dark.layers).toEqual([{ id: 'protomaps-dark-ru' }])
     expect((dark.sources.protomaps as { url: string }).url).toBe('pmtiles://https://cdn.test/am.pmtiles')
+  })
+
+  it('drops an archive that did not open, so the next map asks for it again', async () => {
+    const { loadEngine } = await import('../src/engine.ts')
+    const engine = await loadEngine()
+    held.set(`${location.origin}/am.pmtiles`, 'refused').set('https://cdn.test/ge.pmtiles', 'opened')
+    engine.forget('/am.pmtiles')
+    expect([...held.keys()]).toEqual(['https://cdn.test/ge.pmtiles'])
   })
 
   it('tries again after a failed load', async () => {

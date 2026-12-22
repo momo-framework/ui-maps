@@ -138,6 +138,11 @@ async function open() {
   }
 }
 
+function retry() {
+  engine?.forget(options.tiles as string)
+  void open()
+}
+
 onMounted(() => {
   schemes = new MutationObserver(redraw)
   schemes.observe(document.documentElement, { attributes: true, subtree: true, attributeFilter: ['data-theme'] })
@@ -165,7 +170,7 @@ onBeforeUnmount(() => {
           <Icon :name="MAP_ICON.failed" />
         </template>
         <template v-if="options.tiles" #actions>
-          <Button variant="soft" tone="neutral" size="sm" @click="open">{{ t('retry') }}</Button>
+          <Button variant="soft" tone="neutral" size="sm" @click="retry">{{ t('retry') }}</Button>
         </template>
       </EmptyState>
     </div>
