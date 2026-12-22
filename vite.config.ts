@@ -16,7 +16,7 @@ export default defineConfig({
     rollupOptions: {
       external: ['vue', /^@momo-framework\/(nuxt|ui|themes)/, /^maplibre-gl/, /^pmtiles/, /^@protomaps\//, /^node:/],
     },
-    sourcemap: true,
+    sourcemap: false,
     minify: false,
     emptyOutDir: false,
   },
