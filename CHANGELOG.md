@@ -6,6 +6,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- "Try again" on a map that did not load.
+- `validity` of `LocationInput`.
+- `momoMaps.assets: false` keeps the 777 fonts and sprites out of the build of a Nuxt app, for an app with its own `glyphs` and `sprite`.
+
+### Changed
+
+- Needs `@momo-framework/ui` 0.21: a text that is not a point is an error of the `Field`, `Form` does not submit it and a reset gives the last point back.
+- The map follows a change of the theme, the language and the `label` without a new map: the centre, the zoom and the marker stay. The scheme is the one of the nearest `ThemeScope`.
+- The skeleton stays until the first picture of the map, not until the engine is loaded.
+- The Nuxt module serves the fonts and sprites under `/_maps/<version>`, so a browser that kept the old ones for a year asks for the new ones.
+
+### Fixed
+
+- Without `tiles` the map says so and does not load MapLibre. It used to ask for `pmtiles://` with no address.
+- `pickable` can change on a drawn map: the marker and the click follow it.
+- A `LocationInput` disabled by its `Field` or `Form` can no longer be cleared.
+- The fonts, the sprites and the worker load in an app with `app.baseURL`.
+- Two apps on one page that ask for different workers of MapLibre get a warning with both addresses.
+
 ## [0.3.2] - 2026-12-16
 
 ### Fixed

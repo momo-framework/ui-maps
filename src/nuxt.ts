@@ -11,7 +11,9 @@ interface KitOptions {
   unstyled?: boolean
 }
 
-export type ModuleOptions = MapsOptions
+export interface ModuleOptions extends MapsOptions {
+  assets?: boolean
+}
 
 interface NuxtLike {
   options: {
@@ -27,9 +29,15 @@ export interface EngineFiles {
   css: string
   worker: string
   version: string
+  assetsVersion: string
 }
 
-export function mapsSetup(dist: string, nuxt: NuxtLike, options: ModuleOptions, engine: EngineFiles): void {
+const YEAR = 60 * 60 * 24 * 365
+
+export function mapsSetup(dist: string, nuxt: NuxtLike, { assets = true, ...options }: ModuleOptions, engine: EngineFiles): void {
+  if (!assets && !(options.glyphs && options.sprite)) {
+    throw new Error('@momo-framework/maps: momoMaps.assets is false, so momoMaps.glyphs and momoMaps.sprite must name where the fonts and the sprites are')
+  }
   const kit = (nuxt.options.momoUI ?? {}) as KitOptions
   const prefix = kit.prefix ?? 'M'
   const root = dirname(dist)
@@ -39,12 +47,19 @@ export function mapsSetup(dist: string, nuxt: NuxtLike, options: ModuleOptions, 
   nuxt.options.css.push(engine.css)
   nuxt.options.nitro.publicAssets ??= []
   const engineBase = `/_maplibre/${engine.version}`
-  nuxt.options.nitro.publicAssets.push({ dir: join(root, 'assets'), baseURL: '/_maps', maxAge: 60 * 60 * 24 * 365 })
-  nuxt.options.nitro.publicAssets.push({ dir: dirname(engine.worker), baseURL: engineBase, maxAge: 60 * 60 * 24 * 365 })
+  const assetsBase = `/_maps/${engine.assetsVersion}`
+  if (assets) {
+    nuxt.options.nitro.publicAssets.push({ dir: join(root, 'assets'), baseURL: assetsBase, maxAge: YEAR })
+  }
+  nuxt.options.nitro.publicAssets.push({ dir: dirname(engine.worker), baseURL: engineBase, maxAge: YEAR })
   if (!kit.unstyled) {
     nuxt.options.css.push(join(dist, 'styles.css'))
   }
-  nuxt.options.runtimeConfig.public.momoMaps = { worker: `${engineBase}/${basename(engine.worker)}`, ...options, ...(nuxt.options.runtimeConfig.public.momoMaps as MapsOptions | undefined) }
+  nuxt.options.runtimeConfig.public.momoMaps = { worker: '', glyphs: '', sprite: '', ...options, ...(nuxt.options.runtimeConfig.public.momoMaps as MapsOptions | undefined) }
+  const own = {
+    worker: `${engineBase}/${basename(engine.worker)}`,
+    ...(assets ? { glyphs: `${assetsBase}/fonts/{fontstack}/{range}.pbf`, sprite: `${assetsBase}/sprites/v4` } : {}),
+  }
   for (const name of mapNames) {
     addComponent({ name: `${prefix}${name}`, export: name, filePath: entry })
   }
@@ -52,9 +67,11 @@ export function mapsSetup(dist: string, nuxt: NuxtLike, options: ModuleOptions, 
     filename: 'momo-maps/plugin.mjs',
     getContents: () => [
       `import { defineNuxtPlugin, useRuntimeConfig } from '#imports'`,
-      `import { MAPS } from ${JSON.stringify(entry)}`,
+      `import { MAPS, mapsOptionsAt } from ${JSON.stringify(entry)}`,
+      `const own = ${JSON.stringify(own)}`,
       `export default defineNuxtPlugin((nuxtApp) => {`,
-      `  nuxtApp.vueApp.provide(MAPS, useRuntimeConfig().public.momoMaps ?? {})`,
+      `  const { app, public: { momoMaps } } = useRuntimeConfig()`,
+      `  nuxtApp.vueApp.provide(MAPS, mapsOptionsAt(app.baseURL, own, momoMaps))`,
       `})`,
     ].join('\n'),
   })
@@ -75,6 +92,7 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
       css: require.resolve('maplibre-gl/dist/maplibre-gl.css'),
       worker: require.resolve('maplibre-gl/dist/maplibre-gl-worker.mjs'),
       version: (require('maplibre-gl/package.json') as { version: string }).version,
+      assetsVersion: (require('../package.json') as { version: string }).version,
     }
     mapsSetup(dirname(fileURLToPath(import.meta.url)), nuxt as never, options, engine)
   },

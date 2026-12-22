@@ -17,7 +17,7 @@ A map with one point on MapLibre and a Protomaps basemap. MapLibre loads on the 
 - Tiles come from \`tiles\`, the address of a PMTiles file, in the options of the plugin or \`momoMaps\` in Nuxt.
 - Labels follow the language of the kit, the style follows the light or dark scheme.
 
-This Storybook reads the tiles from \`STORYBOOK_MAPS_TILES\` at build time; without it the map shows the marker on an empty ground.
+This Storybook reads the tiles from \`STORYBOOK_MAPS_TILES\` at build time; without it the map says that it has no source of tiles.
 `),
 }
 

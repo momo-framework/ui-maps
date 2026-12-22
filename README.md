@@ -40,7 +40,7 @@ export default defineNuxtConfig({
 })
 ```
 
-`tiles` is the address of a PMTiles file read by HTTP Range, such as `GET /maps/{country}` of the PHP package `anidzen/momo-maps`; set it at run time with `NUXT_PUBLIC_MOMO_MAPS_TILES`. The fonts (Noto Sans, OFL) and icons of the Protomaps basemap come with the package and are served by the app at `/_maps/`; `glyphs` and `sprite` point elsewhere if needed. `center` and `zoom` set the view without a point.
+`tiles` is the address of a PMTiles file read by HTTP Range, such as `GET /maps/{country}` of the PHP package `anidzen/momo-maps`; set it at run time with `NUXT_PUBLIC_MOMO_MAPS_TILES`. The fonts (Noto Sans, OFL) and icons of the Protomaps basemap come with the package and are served by the app under `/_maps/`; `glyphs` and `sprite` point elsewhere if needed, and `assets: false` then leaves the 777 files out of the build. `center` and `zoom` set the view without a point.
 
 ## Components
 

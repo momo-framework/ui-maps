@@ -19,6 +19,13 @@ export const DEFAULTS = {
   zoom: 12,
 }
 
+export function mapsOptionsAt(base: string, own: MapsOptions, given: MapsOptions): MapsOptions {
+  const root = base.replace(/\/+$/, '')
+  const placed = Object.fromEntries(Object.entries(own).map(([key, path]) => [key, `${root}${String(path)}`]))
+  const set = Object.fromEntries(Object.entries(given).filter(([, value]) => value !== '' && value !== undefined))
+  return { ...placed, ...set }
+}
+
 export function useMapsOptions(): MapsOptions {
   return inject(MAPS, {})
 }

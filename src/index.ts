@@ -23,7 +23,7 @@ export const MomoMaps: Plugin<[MomoMapsOptions?]> = {
 export default MomoMaps
 
 export { LocationInput, Map }
-export { MAPS } from './config.ts'
+export { MAPS, mapsOptionsAt } from './config.ts'
 export type { MapsOptions } from './config.ts'
 export { isPoint, pointOf, pointText, roundPoint } from './location.ts'
 export type { Point } from './location.ts'
