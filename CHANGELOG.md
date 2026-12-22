@@ -6,14 +6,19 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-22
+
 ### Added
 
+- `momoMaps.styles` keeps or drops the CSS of the package whatever `unstyled` of the kit says; the CSS of MapLibre always stays.
 - "Try again" on a map that did not load.
 - `validity` of `LocationInput`.
 - `momoMaps.assets: false` keeps the 777 fonts and sprites out of the build of a Nuxt app, for an app with its own `glyphs` and `sprite`.
 
 ### Changed
 
+- The Nuxt module needs `@momo-framework/nuxt` 0.12 and shares its base with the other packages of the kit. `@nuxt/kit` is no longer installed with the package, so an app on plain Vue gets no Nuxt.
+- Works with `@momo-framework/ui` 0.21 and 0.22.
 - Needs `@momo-framework/ui` 0.21: a text that is not a point is an error of the `Field`, `Form` does not submit it and a reset gives the last point back.
 - The map follows a change of the theme, the language and the `label` without a new map: the centre, the zoom and the marker stay. The scheme is the one of the nearest `ThemeScope`.
 - The skeleton stays until the first picture of the map, not until the engine is loaded.
