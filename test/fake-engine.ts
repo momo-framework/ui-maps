@@ -1,15 +1,16 @@
 import { vi } from 'vitest'
 
-type Handler = (event: { lngLat: { lng: number, lat: number } }) => void
+type Handler = (event: Record<string, unknown>) => void
 
 export const made: FakeMap[] = []
 export const markers: FakeMarker[] = []
-export const control = { fail: false }
+export const control = { fail: false, slow: false }
 
 export class FakeMap {
   handlers: Record<string, Handler> = {}
   centers: [number, number][] = []
   removed = false
+  styles: unknown[] = []
   canvas = document.createElement('canvas')
   constructor(public options: Record<string, unknown>) {
     made.push(this)
@@ -23,6 +24,13 @@ export class FakeMap {
 
   on(name: string, handler: Handler) {
     this.handlers[name] = handler
+    if (name === 'load' && !control.slow) {
+      handler({})
+    }
+  }
+
+  setStyle(style: unknown) {
+    this.styles.push(style)
   }
 
   easeTo({ center }: { center: [number, number] }) {
@@ -46,6 +54,10 @@ export class FakeMarker {
     this.handlers[name] = handler
   }
 
+  setDraggable(draggable: boolean) {
+    this.options.draggable = draggable
+  }
+
   setLngLat(at: [number, number]) {
     this.at = at
     return this
@@ -65,15 +77,18 @@ export class FakeMarker {
   }
 }
 
+export const forget = vi.fn()
+
 export const loadEngine = vi.fn(async () => {
   if (control.fail) {
     throw new Error('no WebGL')
   }
-  return { Map: FakeMap, Marker: FakeMarker, style: (options: object, dark: boolean, lang: string) => ({ options, dark, lang }) }
+  return { Map: FakeMap, Marker: FakeMarker, forget, style: (options: object, dark: boolean, lang: string) => ({ options, dark, lang }) }
 })
 
 export function reset() {
   made.length = 0
   markers.length = 0
   control.fail = false
+  control.slow = false
 }

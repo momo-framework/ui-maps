@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { Button, Icon, Input, useField, usePart } from '@momo-framework/ui'
+import { Button, ICON, Icon, Input, useDraft, useField, usePart } from '@momo-framework/ui'
 import type { PassThrough } from '@momo-framework/ui'
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { pointOf, pointText, roundPoint } from '../location.ts'
 import type { Point } from '../location.ts'
 import { useMapText } from '../messages.ts'
@@ -20,6 +20,8 @@ const props = withDefaults(defineProps<{
   unstyled?: boolean
 }>(), { placeholder: undefined, height: '18rem', id: undefined, invalid: undefined, disabled: undefined })
 
+const emit = defineEmits<{ validity: [valid: boolean] }>()
+
 const model = defineModel<Point | null>({ default: null })
 
 const part = usePart('location-input', props)
@@ -27,6 +29,14 @@ const field = useField(props)
 const t = useMapText()
 
 const text = ref(pointText(model.value))
+const touched = ref(false)
+const wrong = computed(() => text.value.trim() !== '' && pointOf(text.value) === null)
+const shownInvalid = computed(() => field.invalid.value || (touched.value && wrong.value))
+
+useDraft(() => (wrong.value ? t('wrong') : null), () => {
+  touched.value = false
+  text.value = pointText(model.value)
+}, valid => emit('validity', valid), undefined, () => !touched.value)
 
 watch(model, (point) => {
   if (pointText(point) !== pointText(pointOf(text.value))) {
@@ -43,10 +53,8 @@ function typed(value: string) {
 }
 
 function pick(point: Point) {
-  if (!field.disabled.value) {
-    model.value = roundPoint(point)
-    text.value = pointText(model.value)
-  }
+  model.value = roundPoint(point)
+  text.value = pointText(model.value)
 }
 
 function clear() {
@@ -56,30 +64,31 @@ function clear() {
 </script>
 
 <template>
-  <div v-bind="part('root', { disabled: field.disabled.value })" :class="$attrs.class" :style="$attrs.style as string">
+  <div v-bind="part('root', { invalid: shownInvalid, disabled: field.disabled.value })" :class="$attrs.class" :style="$attrs.style as string">
     <div v-bind="part('row')">
       <Input
         :id="id"
         v-bind="{ ...$attrs, class: undefined, style: undefined }"
         :model-value="text"
         :placeholder="placeholder ?? t('pick')"
-        :invalid="invalid"
+        :invalid="shownInvalid"
         :disabled="disabled"
         :unstyled="unstyled"
         inputmode="decimal"
         autocomplete="off"
+        @blur="touched = true"
         @update:model-value="typed(String($event))"
       />
       <Button
-        v-if="model"
+        v-if="model || text"
         variant="ghost"
         tone="neutral"
         square
-        :disabled="disabled"
+        :disabled="field.disabled.value"
         :aria-label="t('clear')"
         @click="clear"
       >
-        <Icon name="lucide:x" />
+        <Icon :name="ICON.x" />
       </Button>
     </div>
     <MapView v-bind="part('map')" :point="model" :label="label" :height="height" :pickable="!field.disabled.value" @pick="pick" />
