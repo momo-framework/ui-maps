@@ -1,0 +1,7 @@
+{
+  "set": "@iconify-json/lucide",
+  "export": "MAP_ICON",
+  "icons": {
+    "failed": "map-pin-off"
+  }
+}

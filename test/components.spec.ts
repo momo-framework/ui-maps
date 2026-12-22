@@ -67,7 +67,7 @@ describe('Map', () => {
     const failed = mount(Map, { props: { label: 'x' } })
     await flushPromises()
     expect(failed.text()).toContain('The map did not load')
-    expect(failed.find('svg path[d^="m2 2"]').exists()).toBe(true)
+    expect(failed.find('svg path[d*="M2 2l20 20"]').exists()).toBe(true)
     empty.unmount()
   })
 

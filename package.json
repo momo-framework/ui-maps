@@ -40,7 +40,8 @@
   ],
   "scripts": {
     "build": "rm -rf dist && vite build && vue-tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css && momo-ui-skills build",
-    "lint": "eslint .",
+    "icons": "momo-ui-icons",
+    "lint": "momo-ui-icons --check && eslint .",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run --coverage --project unit --project storybook",
     "prepack": "pnpm run build",

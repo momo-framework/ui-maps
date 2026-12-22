@@ -4,6 +4,13 @@ import Map from './components/Map.vue'
 import { MAPS } from './config.ts'
 import type { MapsOptions } from './config.ts'
 
+declare module '@momo-framework/ui' {
+  interface PartNames {
+    'location-input': 'root' | 'row' | 'map'
+    'map': 'root' | 'canvas' | 'state'
+  }
+}
+
 export const components = { Map, LocationInput }
 
 export interface MomoMapsOptions extends MapsOptions {
